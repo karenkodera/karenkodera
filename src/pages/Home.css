@@ -404,7 +404,7 @@
 .about-page-cards {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.75fr);
-  align-items: stretch;
+  align-items: start;
   justify-content: stretch;
   gap: 14px;
   width: 100%;
@@ -456,16 +456,18 @@
 
 .about-page--slide .about-bio-layout {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: stretch;
-  column-gap: 16px;
+  grid-template-columns: minmax(140px, 180px) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 20px;
+  row-gap: 16px;
   padding: 16px 18px;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  flex: 1;
+  flex: 0 0 auto;
   min-height: 0;
   height: auto;
+  overflow: hidden;
   background: #fafafa;
   border-radius: 16px;
   border: 1px solid rgba(0, 0, 0, 0.04);
@@ -488,18 +490,18 @@
   overflow: visible;
 }
 
-/* Square photo: row height from text, width from aspect-ratio */
+/* Fixed square photo — never stretch with text height (avoids overlap) */
 .about-page--slide .about-photo-wrap {
   position: relative;
-  height: 100%;
-  width: auto;
-  min-height: 0;
-  min-width: 0;
-  max-width: none;
-  max-height: none;
+  width: 100%;
+  max-width: 180px;
+  height: auto;
   aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
   border-radius: 12px;
+  flex-shrink: 0;
 }
 
 .about-page--slide .about-photo-wrap .about-photo {
@@ -530,6 +532,8 @@
   max-height: none;
   min-height: 0;
   margin: 0;
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
   overflow: visible;
 }
 
@@ -584,6 +588,22 @@
 .about-page--slide .about-education-date {
   font-size: 0.75rem;
   white-space: nowrap;
+}
+
+/* Stack experience beside bio earlier so photo+text keep room */
+@media (max-width: 1024px) {
+  .about-page-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page--slide .about-bio-layout {
+    grid-template-columns: minmax(120px, 160px) minmax(0, 1fr);
+    column-gap: 18px;
+  }
+
+  .about-page--slide .about-photo-wrap {
+    max-width: 160px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -691,10 +711,12 @@
   .about-page--slide .about-bio-layout {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     width: 100%;
     height: auto;
     min-height: 0;
     flex: none;
+    gap: 16px;
   }
 
   .about-stickers-box {
@@ -704,13 +726,13 @@
   }
 
   .about-page--slide .about-photo-wrap {
-    width: min(100%, 200px);
+    width: min(100%, 160px);
     height: auto;
     min-height: 0;
-    max-width: 200px;
-    max-height: none;
+    max-width: 160px;
     aspect-ratio: 1;
     align-self: flex-start;
+    flex-shrink: 0;
   }
 
   .about-page--slide .about-hi {

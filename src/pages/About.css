@@ -143,10 +143,11 @@
   min-width: 0;
 }
 
-/* Photo: square, to the right of text; centered crop */
+/* Default photo size — slide layout overrides in Home.css */
 .about-photo-wrap {
   flex-shrink: 0;
-  width: 300px;
+  width: min(180px, 40%);
+  max-width: 180px;
   aspect-ratio: 1;
   border-radius: 12px;
   overflow: hidden;
