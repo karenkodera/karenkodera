@@ -78,7 +78,7 @@
   justify-content: center;
   gap: clamp(20px, 2.5vh, 32px);
   width: 100%;
-  padding: 88px 28px 40px;
+  padding: var(--page-top, 124px) 28px 40px;
   margin: 0;
   box-sizing: border-box;
 }
@@ -170,7 +170,7 @@
 
   .play-stage {
     gap: 16px;
-    padding: 64px 16px 24px;
+    padding: var(--page-top, 108px) 16px 24px;
   }
 
   .play-row {

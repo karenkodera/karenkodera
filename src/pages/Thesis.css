@@ -1,6 +1,6 @@
 .thesis-page {
   min-height: 100%;
-  padding-top: 88px;
+  padding-top: var(--page-top, 124px);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -17,10 +17,10 @@
   width: 200px;
   margin-top: 0;
   position: sticky;
-  top: 88px;
+  top: var(--page-top, 124px);
   align-self: flex-start;
   z-index: 10;
-  max-height: calc(100vh - 96px);
+  max-height: calc(100vh - var(--page-top, 124px) - 16px);
   overflow-y: auto;
 }
 
@@ -3206,7 +3206,7 @@
   }
 
   .thesis-page {
-    padding-top: 80px;
+    padding-top: var(--page-top, 108px);
   }
 
   .thesis-article {
