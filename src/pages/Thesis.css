@@ -3418,21 +3418,59 @@
 }
 
 /* One Ad */
-.thesis-article-one-ad .thesis-image {
-  border: none;
-  background: transparent;
+.thesis-article-one-ad .thesis-figure-gray-box {
+  background: var(--hover-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  padding-bottom: 36px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  margin-top: 8px;
 }
 
-.thesis-article-one-ad #one-ad .thesis-figure,
-.thesis-article-one-ad #shoppable .thesis-section-content-image-right {
-  max-width: 440px;
+.thesis-article-one-ad .thesis-figure-gray-box .thesis-image {
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.thesis-article-one-ad .thesis-figure-gray-box .thesis-figcaption {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.thesis-article-one-ad #weekly-ad .thesis-figure-gray-box .thesis-image,
+.thesis-article-one-ad #shoppable .thesis-figure-gray-box .thesis-image,
+.thesis-article-one-ad .one-ad-android-figure .thesis-image {
+  width: min(320px, 100%);
   margin-left: auto;
   margin-right: auto;
 }
 
-.thesis-article-one-ad #shoppable .thesis-section-content-image-wrap,
-.thesis-article-one-ad #weekly-ad .thesis-section-content-image-wrap {
-  align-items: center;
+.thesis-article-one-ad #weekly-ad .thesis-figure-gray-box .thesis-image {
+  width: min(480px, 100%);
+}
+
+.thesis-article-one-ad .one-ad-phone-screen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border: none;
+  border-radius: 0;
 }
 
 .thesis-article-one-ad .one-ad-phones {
@@ -3442,22 +3480,18 @@
   margin-top: 8px;
 }
 
-.thesis-article-one-ad .one-ad-phones img,
-.thesis-article-one-ad .one-ad-web img,
-.thesis-article-one-ad .one-ad-device-pair img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 12px;
+.thesis-article-one-ad .one-ad-phones .thesis-iphone-figure {
+  width: min(240px, 100%);
+  max-width: 100%;
 }
 
-.thesis-article-one-ad .one-ad-phones figcaption,
-.thesis-article-one-ad .one-ad-web figcaption,
-.thesis-article-one-ad .one-ad-device-pair figcaption {
-  margin-top: 8px;
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: var(--text-secondary);
+.thesis-article-one-ad .one-ad-phones .thesis-iphone-device-wrap {
+  width: min(240px, 100%);
+}
+
+.thesis-article-one-ad .one-ad-hero-figure {
+  padding-bottom: 20px;
+  margin-top: 0;
 }
 
 .thesis-article-one-ad .one-ad-web {
@@ -3466,7 +3500,7 @@
 
 .thesis-article-one-ad .one-ad-device-pair {
   display: grid;
-  grid-template-columns: minmax(160px, 280px) minmax(0, 1fr);
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
   gap: 16px;
   align-items: start;
   margin-top: 16px;
