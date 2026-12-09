@@ -3416,3 +3416,65 @@
     width: 160px;
   }
 }
+
+/* One Ad */
+.thesis-article-one-ad .thesis-image {
+  border: none;
+  background: transparent;
+}
+
+.thesis-article-one-ad #one-ad .thesis-figure,
+.thesis-article-one-ad #shoppable .thesis-section-content-image-right {
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.thesis-article-one-ad #shoppable .thesis-section-content-image-wrap,
+.thesis-article-one-ad #weekly-ad .thesis-section-content-image-wrap {
+  align-items: center;
+}
+
+.thesis-article-one-ad .one-ad-phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.thesis-article-one-ad .one-ad-phones img,
+.thesis-article-one-ad .one-ad-web img,
+.thesis-article-one-ad .one-ad-device-pair img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.thesis-article-one-ad .one-ad-phones figcaption,
+.thesis-article-one-ad .one-ad-web figcaption,
+.thesis-article-one-ad .one-ad-device-pair figcaption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.thesis-article-one-ad .one-ad-web {
+  margin: 8px 0 0;
+}
+
+.thesis-article-one-ad .one-ad-device-pair {
+  display: grid;
+  grid-template-columns: minmax(160px, 280px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .thesis-article-one-ad .one-ad-phones,
+  .thesis-article-one-ad .one-ad-device-pair {
+    grid-template-columns: 1fr;
+  }
+}

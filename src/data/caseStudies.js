@@ -15,6 +15,10 @@ export const CASE_STUDIES_BY_PATH = {
     title: 'Streamlining Audit Checks',
     subtitle: "Dick's Sporting Goods Product Design Internship",
   },
+  '/one-ad': {
+    title: 'One Ad',
+    subtitle: 'Kroger Product Design',
+  },
 };
 
 /**

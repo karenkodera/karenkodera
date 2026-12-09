@@ -314,13 +314,13 @@ const DicksSportingGoods = ({ setCursorVariant }) => {
                 <span className="thesis-case-nav-meta-subtitle">{get_case_study_for_path('/thesis').subtitle}</span>
               )}
             </Link>
-            <Link to="/hsa-fsa" className="thesis-case-nav-link thesis-case-nav-next" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+            <Link to="/one-ad" className="thesis-case-nav-link thesis-case-nav-next" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
               <div className="thesis-case-nav-content">
                 <span className="thesis-case-nav-label">Next case study</span>
                 <span className="thesis-case-nav-arrow" aria-hidden>→</span>
               </div>
-              {get_case_study_for_path('/hsa-fsa') && (
-                <span className="thesis-case-nav-meta-subtitle">{get_case_study_for_path('/hsa-fsa').subtitle}</span>
+              {get_case_study_for_path('/one-ad') && (
+                <span className="thesis-case-nav-meta-subtitle">{get_case_study_for_path('/one-ad').subtitle}</span>
               )}
             </Link>
           </div>

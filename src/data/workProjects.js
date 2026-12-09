@@ -30,9 +30,9 @@ export const WORK_PROJECTS = [
     id: 'work-kroger-ad',
     title: 'One Ad',
     subtitle: 'Kroger Product Design',
-    image: '/kroger/ad-coming-soon.svg',
-    comingSoon: true,
-    tags: ['Coming soon'],
+    image: '/one-ad/cover.jpg',
+    link: '/one-ad',
+    tags: ['Q3 2026'],
     year: '2026',
   },
 ];
