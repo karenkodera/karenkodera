@@ -1,5 +1,14 @@
 export const WORK_PROJECTS = [
   {
+    id: 'work-kroger-ad',
+    title: 'Combining Print and Digital Ads into One Weekly Ad',
+    subtitle: 'Kroger Product Design',
+    image: '/one-ad/cover.jpg',
+    link: '/one-ad',
+    tags: ['Shipped', '2026'],
+    year: '2026',
+  },
+  {
     id: 'work-hsafsa',
     title: 'Unlocking HSA/FSA capabilities in Grocery Checkout',
     subtitle: 'Kroger Product Design',
@@ -25,16 +34,6 @@ export const WORK_PROJECTS = [
     link: '/dsg',
     tags: ['Handed off', '2023'],
     year: '2023',
-  },
-  {
-    id: 'work-kroger-ad',
-    title: 'Combining Print and Digital Ads into One Weekly Ad',
-    subtitle: 'Kroger Product Design',
-    image: '/one-ad/cover.jpg',
-    link: '/one-ad',
-    tags: ['Shipped', '2026'],
-    year: '2026',
-    comingSoon: true,
   },
 ];
 
