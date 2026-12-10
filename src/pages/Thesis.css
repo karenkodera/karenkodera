@@ -3569,6 +3569,11 @@
     grid-template-columns: 1fr;
   }
 
+  .thesis-article-one-ad .one-ad-android-figure .thesis-image {
+    width: 50%;
+    max-width: 50%;
+  }
+
   .thesis-article-one-ad #impact .thesis-two-col {
     grid-template-columns: 1fr;
   }
