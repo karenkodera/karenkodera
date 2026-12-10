@@ -43,12 +43,40 @@ function IphonePair({ phones }) {
   );
 }
 
+const ONE_AD_MOCKS = [
+  {
+    id: 'fast',
+    label: 'FAST',
+    nav: 'Fast',
+    heading: 'Customers move quickly from discovering a deal to adding it to cart.',
+    src: '/one-ad/screens/weekly.jpg',
+    alt: 'One Ad on iPhone, with the weekly circular and Shop Deal buttons',
+  },
+  {
+    id: 'for-you',
+    label: 'FOR YOU',
+    nav: 'For you',
+    heading: 'People can engage with savings their way, including the ads for their store.',
+    src: '/one-ad/screens/selector.jpg',
+    alt: 'Ad selector open over the weekly ad, listing the ads for the local store',
+  },
+  {
+    id: 'fresh',
+    label: 'FRESH',
+    nav: 'Fresh',
+    heading: 'The imagery inspires seasonal products, meal ideas, and new items.',
+    src: '/one-ad/screens/fresh.jpg',
+    alt: 'Seasonal deals on the weekly ad, including pork and peaches, with Shop Deal buttons',
+  },
+];
+
 const ONE_AD_NAV = [
   { label: 'Context', id: 'weekly-ad' },
   { label: 'Shoppable Ad', id: 'shoppable' },
   { label: 'Problem', id: 'friction' },
   { label: 'Research', id: 'research' },
   { label: 'Solution', id: 'one-ad' },
+  ...ONE_AD_MOCKS.map(({ nav, id }) => ({ label: nav, id })),
   { label: 'Devices', id: 'devices' },
   { label: 'Future', id: 'future' },
   { label: 'Why it matters', id: 'impact' },
@@ -215,6 +243,16 @@ const OneAd = ({ setCursorVariant }) => {
               'Fresh: The imagery inspires seasonal products, meal ideas, and new items.',
             ]}
           />
+
+          {ONE_AD_MOCKS.map((mock) => (
+            <CaseStudySection
+              key={mock.id}
+              id={mock.id}
+              label={mock.label}
+              heading={mock.heading}
+              afterBody={<IphoneMock src={mock.src} alt={mock.alt} />}
+            />
+          ))}
 
           <motion.section
             id="devices"
