@@ -5,36 +5,113 @@ import { get_case_study_for_path } from '../data/caseStudies';
 import { useCaseStudyScrollSpy } from '../hooks/useCaseStudyScrollSpy';
 import './Thesis.css';
 
-function IphoneMock({ src, alt, caption }) {
+function PhoneFigure({ src, alt, caption }) {
+  return (
+    <figure className="thesis-figure thesis-iphone-figure">
+      <div className="thesis-iphone-device-wrap">
+        <div className="thesis-iphone-screen">
+          <img src={src} alt={alt} className="one-ad-phone-screen" />
+        </div>
+        <img className="thesis-iphone-frame" src="/hsafsa/iphone-16-pro-frame.png" alt="" role="presentation" />
+      </div>
+      {caption ? (
+        <div className="thesis-iphone-video-bottom">
+          <figcaption className="thesis-iphone-video-subtitle">{caption}</figcaption>
+        </div>
+      ) : null}
+    </figure>
+  );
+}
+
+function IphoneMock(props) {
   return (
     <div className="thesis-iphone-gray-box one-ad-phone-box">
-      <figure className="thesis-figure thesis-iphone-figure">
-        <div className="thesis-iphone-device-wrap">
-          <div className="thesis-iphone-screen">
-            <img src={src} alt={alt} className="one-ad-phone-screen" />
-          </div>
-          <img className="thesis-iphone-frame" src="/hsafsa/iphone-16-pro-frame.png" alt="" role="presentation" />
-        </div>
-        {caption ? (
-          <div className="thesis-iphone-video-bottom">
-            <figcaption className="thesis-iphone-video-subtitle">{caption}</figcaption>
-          </div>
-        ) : null}
-      </figure>
+      <PhoneFigure {...props} />
     </div>
   );
 }
+
+function IphonePair({ phones }) {
+  return (
+    <div className="thesis-iphone-gray-box one-ad-phone-box one-ad-phone-pair">
+      <div className="one-ad-phones one-ad-phones-two">
+        {phones.map((phone) => (
+          <PhoneFigure key={phone.src} {...phone} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DeviceMock({ kind, src, alt, caption }) {
+  return (
+    <figure className={`thesis-figure thesis-figure-gray-box one-ad-device one-ad-device-${kind}`}>
+      {kind === 'laptop' ? (
+        <div className="one-ad-laptop">
+          <div className="one-ad-laptop-lid">
+            <img src={src} alt={alt} />
+          </div>
+          <div className="one-ad-laptop-base" aria-hidden="true" />
+        </div>
+      ) : (
+        <div className={`one-ad-device-shell one-ad-device-shell-${kind}`}>
+          <img src={src} alt={alt} />
+        </div>
+      )}
+      {caption ? <figcaption className="thesis-figcaption">{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+const ONE_AD_PRINCIPLES = [
+  {
+    id: 'fast',
+    label: 'FAST',
+    heading: 'Customers move quickly from discovering a deal to adding it to cart.',
+    src: '/one-ad/screens/weekly.jpg',
+    alt: 'One Ad on iPhone, with the weekly circular and Shop Deal buttons',
+  },
+  {
+    id: 'for-you',
+    label: 'FOR YOU',
+    heading: 'People can engage with savings their way, including the ads for their store.',
+    src: '/one-ad/screens/selector.jpg',
+    alt: 'Ad selector open over the weekly ad, listing the ads for the local store',
+  },
+  {
+    id: 'friendly',
+    label: 'FRIENDLY',
+    heading: 'It feels familiar, approachable, and easy to flip through.',
+    src: '/one-ad/screens/friendly.jpg',
+    alt: 'A later page of the weekly circular, with digital deals and a coupon to clip',
+  },
+  {
+    id: 'affordable',
+    label: 'AFFORDABLE',
+    heading: 'Deals, coupons, and promotions sit together so the value is obvious.',
+    src: '/one-ad/screens/affordable.jpg',
+    alt: 'Coupon details for a weekly digital deal, with a Clip button',
+  },
+  {
+    id: 'fresh',
+    label: 'FRESH',
+    heading: 'The imagery inspires seasonal products, meal ideas, and new items.',
+    src: '/one-ad/screens/fresh.jpg',
+    alt: 'Seasonal deals on the weekly ad, including pork and peaches, with Shop Deal buttons',
+  },
+];
 
 const ONE_AD_NAV = [
   { label: 'Context', id: 'weekly-ad' },
   { label: 'Shoppable Ad', id: 'shoppable' },
   { label: 'Problem', id: 'friction' },
   { label: 'Research', id: 'research' },
-  { label: 'One Ad', id: 'one-ad' },
-  { label: 'Rewards Ryan', id: 'ryan' },
+  { label: 'Solution', id: 'one-ad' },
+  ...ONE_AD_PRINCIPLES.map(({ label, id }) => ({ label: label.charAt(0) + label.slice(1).toLowerCase(), id })),
   { label: 'Devices', id: 'devices' },
   { label: 'Future', id: 'future' },
   { label: 'Why it matters', id: 'impact' },
+  { label: 'Shipped', id: 'shipped' },
 ];
 
 const OneAd = ({ setCursorVariant }) => {
@@ -101,7 +178,7 @@ const OneAd = ({ setCursorVariant }) => {
                   </div>
                   <div>
                     <dt>Timing</dt>
-                    <dd>Shipped 2026</dd>
+                    <dd>Shipped Nov 2026</dd>
                   </div>
                 </dl>
               </div>
@@ -143,16 +220,22 @@ const OneAd = ({ setCursorVariant }) => {
             label="PROBLEM"
             heading="Two ads, with the same promotions, in different places created a fragmented savings journey."
             body="Customers had to choose between a print-style circular and a separate digital deal list. That split made the savings experience harder to trust, especially when what they saw online was not what they found in the store."
-            quote="When you go to the store, sometimes they don't have something that's online. Like it might be a manager special or something."
-            quoteAttribution="Kroger Weekly Ad research"
-            images={[
-              {
-                src: '/one-ad/cutouts/two-experiences.png',
-                alt: 'Two phone screens: the print-style weekly circular and the weekly digital deals list',
-                caption: 'The print-style circular and the digital deals list',
-                grayBox: true,
-              },
-            ]}
+            afterBody={
+              <IphonePair
+                phones={[
+                  {
+                    src: '/one-ad/screens/print-circular.jpg',
+                    alt: 'The print-style weekly circular on a phone',
+                    caption: 'The print-style circular',
+                  },
+                  {
+                    src: '/one-ad/screens/digital-deals.jpg',
+                    alt: 'The weekly digital deals list on a phone',
+                    caption: 'The digital deals list',
+                  },
+                ]}
+              />
+            }
           />
 
           <CaseStudySection
@@ -180,62 +263,25 @@ const OneAd = ({ setCursorVariant }) => {
 
           <CaseStudySection
             id="one-ad"
-            label="ONE AD"
+            label="SOLUTION: ONE AD"
             heading="Combine the richness of print with the convenience of shoppable."
             body="One Ad is one place for savings, one source of truth, and one customer journey. For Kroger, it also cuts the time and operational effort of creating and maintaining two ad experiences."
-            list={[
-              'Fast. Customers move quickly from discovering a deal to adding it to cart.',
-              'For you. People can engage with savings their way, including the ads for their store.',
-              'Friendly. It feels familiar, approachable, and easy to flip through.',
-              'Affordable. Deals, coupons, and promotions sit together so the value is obvious.',
-              'Fresh. The imagery inspires seasonal products, meal ideas, and new items.',
-            ]}
-            afterBody={
-              <IphoneMock
-                src="/one-ad/screens/weekly.jpg"
-                alt="One Ad on iPhone: the weekly circular above a shoppable list of offers with Shop Deal buttons"
-                caption="The circular and the shoppable offers in one screen"
-              />
-            }
           />
 
-          <motion.section
-            id="ryan"
-            className="thesis-section"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.4 }}
-          >
-            <span className="thesis-section-label">REWARDS RYAN</span>
-            <h2 className="thesis-section-heading">A home cook planning the week around the best deals.</h2>
-            <p className="thesis-section-body">
-              Ryan wants to save as much as he can while planning the household shop. He looks for rewards points, the best weekly deals, and new savings, and he wants to feel confident he is getting the value without spending the evening building a list.
-            </p>
-            <p className="thesis-section-body">
-              On Sunday night he opens the Kroger app, goes to Save, and taps into the Weekly Ad. The local store&apos;s deals are already highlighted. If that store has more than one ad, he opens the ad selector and switches.
-            </p>
-            <div className="one-ad-phones">
-              <IphoneMock
-                src="/one-ad/screens/save.jpg"
-                alt="Save tab in the Kroger app, with a Weekly Ad card and this week's deals"
-                caption="He starts from Save."
-              />
-              <IphoneMock
-                src="/one-ad/screens/weekly.jpg"
-                alt="Weekly Ad open on a phone, showing the circular and shoppable offers"
-                caption="The ad feels like the circular he knows."
-              />
-              <IphoneMock
-                src="/one-ad/screens/selector.jpg"
-                alt="Ad selector open over the weekly ad, listing Weekly Ad, Adult Beverage, and Weekly Ad Preview"
-                caption="He can switch ads for his store."
-              />
-            </div>
-            <p className="thesis-section-body">
-              He scrolls the pages, sees a seasonal deal on pork half loin, and decides on a pork roast. He also clips a cherry coupon from Weekly Digital Deals to buy later. Because the deals, coupons, and the circular are together, he can plan the trip and then move through the store quickly.
-            </p>
-          </motion.section>
+          {ONE_AD_PRINCIPLES.map((principle) => (
+            <CaseStudySection
+              key={principle.id}
+              id={principle.id}
+              label={principle.label}
+              heading={principle.heading}
+              afterBody={
+                <IphoneMock
+                  src={principle.src}
+                  alt={principle.alt}
+                />
+              }
+            />
+          ))}
 
           <motion.section
             id="devices"
@@ -246,35 +292,29 @@ const OneAd = ({ setCursorVariant }) => {
             transition={{ duration: 0.4 }}
           >
             <span className="thesis-section-label">ACROSS DEVICES</span>
-            <h2 className="thesis-section-heading">The same ad, whether he is on the couch or in the store.</h2>
+            <h2 className="thesis-section-heading">The same ad on web, Android, and iPad.</h2>
             <p className="thesis-section-body">
-              If Ryan plans next week from his laptop, he gets the same circular, the same offers, and the same actions. The experience also holds on Android and iPad.
+              The circular, the offers, and the actions stay the same whether someone is planning from a laptop, an Android phone, or an iPad.
             </p>
-            <figure className="thesis-figure thesis-figure-gray-box one-ad-web">
-              <img
-                src="/one-ad/cutouts/web.png"
-                alt="Weekly Ad on kroger.com, circular on the left and a shoppable offer list on the right"
-                className="thesis-image"
-              />
-              <figcaption className="thesis-figcaption">Web</figcaption>
-            </figure>
+            <DeviceMock
+              kind="laptop"
+              src="/one-ad/screens/web.jpg"
+              alt="Weekly Ad on kroger.com, with the circular on the left and a shoppable offer list on the right"
+              caption="Web"
+            />
             <div className="one-ad-device-pair">
-              <figure className="thesis-figure thesis-figure-gray-box one-ad-android-figure">
-                <img
-                  src="/one-ad/cutouts/android.png"
-                  alt="One Ad on an Android phone, with the weekly circular and Shop Deal offers"
-                  className="thesis-image"
-                />
-                <figcaption className="thesis-figcaption">Android</figcaption>
-              </figure>
-              <figure className="thesis-figure thesis-figure-gray-box">
-                <img
-                  src="/one-ad/cutouts/ipad.png"
-                  alt="One Ad on iPad, with the circular beside the shoppable offer list"
-                  className="thesis-image"
-                />
-                <figcaption className="thesis-figcaption">iPad</figcaption>
-              </figure>
+              <DeviceMock
+                kind="android"
+                src="/one-ad/screens/android.jpg"
+                alt="One Ad on Android, with the weekly circular and Shop Deal offers"
+                caption="Android"
+              />
+              <DeviceMock
+                kind="ipad"
+                src="/one-ad/screens/ipad.jpg"
+                alt="One Ad on iPad, with the circular beside the shoppable offer list"
+                caption="iPad"
+              />
             </div>
           </motion.section>
 
@@ -286,7 +326,12 @@ const OneAd = ({ setCursorVariant }) => {
             images={[
               {
                 src: '/one-ad/cutouts/future-grid.png',
-                alt: 'Future ad grid: a phone showing the weekly ad beside a row of circular pages',
+                alt: 'Future ad grid: the weekly ad on a phone beside the pages of the circular',
+                grayBox: true,
+              },
+              {
+                src: '/one-ad/cutouts/future-wire.png',
+                alt: 'The same ad grid as a layout, with the phone beside templated circular pages',
                 grayBox: true,
               },
             ]}
@@ -315,6 +360,13 @@ const OneAd = ({ setCursorVariant }) => {
               },
             ]}
             body="One Ad keeps the familiarity customers love, the functionality they expect, and the simplicity they deserve."
+          />
+
+          <CaseStudySection
+            id="shipped"
+            label="SHIPPED"
+            heading="One Ad shipped in November 2026."
+            body="We’re still waiting on the numbers for success metrics, but we’re excited about it."
           />
         </article>
 
