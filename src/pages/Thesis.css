@@ -3448,6 +3448,15 @@
   margin-right: auto;
 }
 
+.thesis-article-one-ad #weekly-ad .thesis-figure-gray-box .thesis-image {
+  width: min(272px, 100%);
+}
+
+.thesis-article-one-ad #friction .thesis-figure-gray-box .thesis-image {
+  width: 75%;
+  max-width: 75%;
+}
+
 .thesis-article-one-ad .thesis-figure-gray-box .thesis-figcaption {
   position: absolute;
   bottom: 8px;

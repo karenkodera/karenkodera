@@ -129,21 +129,20 @@ const OneAd = ({ setCursorVariant }) => {
             label="THE DIGITAL SHOPPABLE"
             heading="Five years ago, Kroger added a shoppable ad for digital shopping."
             body="Customers could browse promotions, add items to their cart, and connect the week’s deals directly to a purchase. The print ad stayed, because people were used to its browsing experience and visual style. Each one served a different need."
-            images={[
-              {
-                src: '/one-ad/cutouts/shoppable.png',
-                alt: 'Shoppable weekly ad on a phone, with a featured steak deal and a Shop Deal button',
-                caption: 'The shoppable ad',
-                grayBox: true,
-              },
-            ]}
+            afterBody={
+              <IphoneMock
+                src="/one-ad/screens/shoppable.jpg"
+                alt="Shoppable weekly ad on a phone, with a featured steak deal and a Shop Deal button"
+                caption="The shoppable ad"
+              />
+            }
           />
 
           <CaseStudySection
             id="friction"
             label="PROBLEM"
-            heading="Two ads, with the same promotions, created a fragmented savings journey."
-            body="Customers had to move between a print-style circular and a separate digital deal list. That split made the savings experience harder to trust, especially when what they saw online was not what they found in the store."
+            heading="Two ads, with the same promotions, in different places created a fragmented savings journey."
+            body="Customers had to choose between a print-style circular and a separate digital deal list. That split made the savings experience harder to trust, especially when what they saw online was not what they found in the store."
             quote="When you go to the store, sometimes they don't have something that's online. Like it might be a manager special or something."
             quoteAttribution="Kroger Weekly Ad research"
             images={[
@@ -174,7 +173,7 @@ const OneAd = ({ setCursorVariant }) => {
           <CaseStudySection
             label="WHAT CUSTOMERS STILL WANT"
             heading="People still love the feeling of the print ad."
-            body="Research showed that customers want to see many deals at once, in a visually rich layout, with the familiar sense of flipping through a weekly circular."
+            body="In interviews with customers, we were surprised to find that people still want to see many deals at once, in a visually rich layout, with the familiar sense of flipping through a weekly circular."
             quote="Growing up with my grandma, I was looking at the weekly ad for groceries. Looking at the online version of the print is still nostalgia for me without looking at the whole paper thing."
             quoteAttribution="Kroger Weekly Ad research"
           />
