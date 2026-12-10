@@ -3555,6 +3555,10 @@
   margin: 8px 0 0;
 }
 
+.thesis-article-one-ad .thesis-hero + .thesis-section {
+  margin-top: 64px;
+}
+
 .thesis-article-one-ad .one-ad-device-pair {
   display: grid;
   grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr);
@@ -3564,14 +3568,8 @@
 }
 
 @media (max-width: 768px) {
-  .thesis-article-one-ad .one-ad-phones,
-  .thesis-article-one-ad .one-ad-device-pair {
+  .thesis-article-one-ad .one-ad-phones {
     grid-template-columns: 1fr;
-  }
-
-  .thesis-article-one-ad .one-ad-android-figure .thesis-image {
-    width: 50%;
-    max-width: 50%;
   }
 
   .thesis-article-one-ad #impact .thesis-two-col {

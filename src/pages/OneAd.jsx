@@ -47,7 +47,6 @@ const ONE_AD_MOCKS = [
   {
     id: 'feature-1',
     label: 'Feature 1: Familiar visual',
-    nav: 'Feature 1',
     heading: 'Customers can engage with the familiar flippable print visual by zooming in and out and swiping through pages.',
     src: '/one-ad/screens/weekly.jpg',
     alt: 'The weekly circular on a phone, with pages customers can swipe and zoom',
@@ -55,15 +54,13 @@ const ONE_AD_MOCKS = [
   {
     id: 'feature-2',
     label: 'Feature 2: Ad selector',
-    nav: 'Feature 2',
-    heading: 'They can easily switch between personalized ads for their specific home store.',
+    heading: 'Customers can easily switch between personalized ads for their specific home store.',
     src: '/one-ad/screens/selector.jpg',
     alt: 'Ad selector open over the weekly ad, listing the ads for the local store',
   },
   {
     id: 'feature-3',
     label: 'Feature 3: Shoppable list',
-    nav: 'Feature 3',
     heading: 'The new ad accommodates customers who prefer visuals and customers who like to see all their deals in one quick swipeable list.',
     src: '/one-ad/screens/fresh.jpg',
     alt: 'A swipeable list of weekly deals with Shop Deal buttons',
@@ -71,7 +68,6 @@ const ONE_AD_MOCKS = [
   {
     id: 'feature-4',
     label: 'Feature 4: Coupon details',
-    nav: 'Feature 4',
     heading: 'Customers can move quickly from discovering a deal to adding items for it into their cart.',
     src: '/one-ad/screens/affordable.jpg',
     alt: 'Coupon details for a weekly digital deal, with a Clip button',
@@ -79,12 +75,11 @@ const ONE_AD_MOCKS = [
 ];
 
 const ONE_AD_NAV = [
-  { label: 'Context', id: 'weekly-ad' },
+  { label: 'Print Ad', id: 'weekly-ad' },
   { label: 'Shoppable Ad', id: 'shoppable' },
   { label: 'Problem', id: 'friction' },
   { label: 'Research', id: 'research' },
   { label: 'Solution', id: 'one-ad' },
-  ...ONE_AD_MOCKS.map(({ nav, id }) => ({ label: nav, id })),
   { label: 'Devices', id: 'devices' },
   { label: 'Future', id: 'future' },
   { label: 'Why it matters', id: 'impact' },
@@ -164,7 +159,7 @@ const OneAd = ({ setCursorVariant }) => {
 
           <CaseStudySection
             id="weekly-ad"
-            label="CONTEXT"
+            label="PRINT AD"
             heading="The Weekly Ad has long been how customers find Kroger’s best deals."
             body="It communicates value, helps people plan meals and budgets, and is a savings destination they come back to every week. It is one of Kroger’s most recognizable touchpoints because it lives both on paper and online."
             body2="As shopping moved online, customers started expecting the ad to do more than show the deals. They wanted to go from discovering a savings to acting on it."
