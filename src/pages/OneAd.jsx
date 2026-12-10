@@ -116,7 +116,7 @@ const OneAd = ({ setCursorVariant }) => {
             body2="As shopping moved online, customers started expecting the ad to do more than show the deals. They wanted to go from discovering a savings to acting on it."
             images={[
               {
-                src: '/one-ad/print-ad.jpg',
+                src: '/one-ad/cutouts/print-ad.png',
                 alt: 'A page of the Kroger print weekly ad, with featured deals, a 3-day sale, and weekly digital deals',
                 caption: 'The print weekly circular',
                 grayBox: true,
@@ -131,7 +131,7 @@ const OneAd = ({ setCursorVariant }) => {
             body="Customers could browse promotions, add items to their cart, and connect the week’s deals directly to a purchase. The print ad stayed, because people were used to its browsing experience and visual style. Each one served a different need."
             images={[
               {
-                src: '/one-ad/shoppable.jpg',
+                src: '/one-ad/cutouts/shoppable.png',
                 alt: 'Shoppable weekly ad on a phone, with a featured steak deal and a Shop Deal button',
                 caption: 'The shoppable ad',
                 grayBox: true,
@@ -148,7 +148,7 @@ const OneAd = ({ setCursorVariant }) => {
             quoteAttribution="Kroger Weekly Ad research"
             images={[
               {
-                src: '/one-ad/two-experiences.jpg',
+                src: '/one-ad/cutouts/two-experiences.png',
                 alt: 'Two phone screens: the print-style weekly circular and the weekly digital deals list',
                 caption: 'The print-style circular and the digital deals list',
                 grayBox: true,
@@ -163,7 +163,7 @@ const OneAd = ({ setCursorVariant }) => {
             body="Across grocery and retail, weekly ads were moving toward one shopping experience instead of a circular in one place and a list of deals in another."
             images={[
               {
-                src: '/one-ad/competitive.jpg',
+                src: '/one-ad/cutouts/competitive.png',
                 alt: 'Weekly ad screens from Target, Walgreens, Albertsons, Aldi, Hy-Vee, Food Lion, and Publix',
                 caption: 'How other retailers present the weekly ad',
                 grayBox: true,
@@ -253,7 +253,7 @@ const OneAd = ({ setCursorVariant }) => {
             </p>
             <figure className="thesis-figure thesis-figure-gray-box one-ad-web">
               <img
-                src="/one-ad/web.jpg"
+                src="/one-ad/cutouts/web.png"
                 alt="Weekly Ad on kroger.com, circular on the left and a shoppable offer list on the right"
                 className="thesis-image"
               />
@@ -262,7 +262,7 @@ const OneAd = ({ setCursorVariant }) => {
             <div className="one-ad-device-pair">
               <figure className="thesis-figure thesis-figure-gray-box one-ad-android-figure">
                 <img
-                  src="/one-ad/android.jpg"
+                  src="/one-ad/cutouts/android.png"
                   alt="One Ad on an Android phone, with the weekly circular and Shop Deal offers"
                   className="thesis-image"
                 />
@@ -270,7 +270,7 @@ const OneAd = ({ setCursorVariant }) => {
               </figure>
               <figure className="thesis-figure thesis-figure-gray-box">
                 <img
-                  src="/one-ad/ipad.jpg"
+                  src="/one-ad/cutouts/ipad.png"
                   alt="One Ad on iPad, with the circular beside the shoppable offer list"
                   className="thesis-image"
                 />
@@ -286,7 +286,7 @@ const OneAd = ({ setCursorVariant }) => {
             body="The next step keeps the phone experience and lays the rest of the circular out beside it, so customers can see the pages of the ad at a glance and still shop the deals."
             images={[
               {
-                src: '/one-ad/future-grid.jpg',
+                src: '/one-ad/cutouts/future-grid.png',
                 alt: 'Future ad grid: a phone showing the weekly ad beside a row of circular pages',
                 grayBox: true,
               },

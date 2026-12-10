@@ -3430,15 +3430,22 @@
   overflow: hidden;
   position: relative;
   margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .thesis-article-one-ad .thesis-figure-gray-box .thesis-image {
   border: none;
-  border-radius: 8px;
+  border-radius: 0;
   background: transparent;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
   display: block;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .thesis-article-one-ad .thesis-figure-gray-box .thesis-figcaption {
@@ -3450,18 +3457,6 @@
   font-weight: 500;
   color: var(--text-secondary);
   text-align: left;
-}
-
-.thesis-article-one-ad #weekly-ad .thesis-figure-gray-box .thesis-image,
-.thesis-article-one-ad #shoppable .thesis-figure-gray-box .thesis-image,
-.thesis-article-one-ad .one-ad-android-figure .thesis-image {
-  width: min(320px, 100%);
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.thesis-article-one-ad #weekly-ad .thesis-figure-gray-box .thesis-image {
-  width: min(480px, 100%);
 }
 
 .thesis-article-one-ad .one-ad-phone-screen {
