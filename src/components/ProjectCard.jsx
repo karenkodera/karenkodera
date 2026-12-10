@@ -39,10 +39,6 @@ const ProjectCard = ({ project, index, setCursorVariant, onProtectedClick }) => 
   const requiresPassword = project.requiresPassword === true;
 
   const handleClick = (event) => {
-    if (isComingSoon) {
-      event.preventDefault();
-      return;
-    }
     if (requiresPassword && onProtectedClick && project.link) {
       event.preventDefault();
       onProtectedClick(project.link);
