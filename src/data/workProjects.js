@@ -34,7 +34,6 @@ export const WORK_PROJECTS = [
     link: '/one-ad',
     tags: ['Q3 2026'],
     year: '2026',
-    comingSoon: true,
   },
 ];
 
