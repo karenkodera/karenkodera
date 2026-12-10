@@ -1,7 +1,8 @@
 import { useEffect, useCallback, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import '../components/ProjectCard.css';
+import PlaySwipeCarousel from '../components/PlaySwipeCarousel';
 import './Play.css';
+import './ProjectsIndex.css';
 
 const isVideoSrc = (src) => /\.(mp4|webm|mov|ogg)(\?|$)/i.test(src || '');
 
@@ -244,46 +245,13 @@ const Play = ({ setCursorVariant }) => {
   }, []);
 
   return (
-    <div className="play-page">
-      <div className="play-projects">
-        <div className="play-grid">
-          {PLAY_PROJECTS.map((project) => (
-            <article key={project.id} className="project-card">
-              <button
-                type="button"
-                className="project-card-link"
-                onClick={() => setActiveProject(project)}
-                onMouseEnter={() => setCursorVariant?.('project')}
-                onMouseLeave={() => setCursorVariant?.('default')}
-              >
-                <div className="project-card-content">
-                  <div className="project-card-inner">
-                    <div className="project-image-wrapper">
-                      <img
-                        src={project.cover}
-                        alt={project.title}
-                        className="project-image"
-                        style={
-                          project.coverFocus === 'bl'
-                            ? { objectPosition: 'left bottom' }
-                            : undefined
-                        }
-                      />
-                    </div>
-                    <div className="project-info">
-                      <h3 className="project-title">{project.title}</h3>
-                      {project.subtitle && (
-                        <div className="project-meta">
-                          <p className="project-subtitle">{project.subtitle}</p>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </button>
-            </article>
-          ))}
-        </div>
+    <div className="projects-index play-page">
+      <div className="play-stage">
+        <PlaySwipeCarousel
+          projects={PLAY_PROJECTS}
+          onOpen={setActiveProject}
+          setCursorVariant={setCursorVariant}
+        />
       </div>
 
       <AnimatePresence>

@@ -94,6 +94,7 @@ main,
   height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
+  padding-bottom: var(--page-footer-space, 140px);
 }
 
 /* Case study prev/next bar spacing */

@@ -9,6 +9,10 @@
   font-display: swap;
 }
 
+:root {
+  --page-footer-space: 140px;
+}
+
 * {
   margin: 0;
   padding: 0;

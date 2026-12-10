@@ -242,7 +242,7 @@
   overscroll-behavior: contain;
   touch-action: pan-y;
   padding-top: 0;
-  padding-bottom: 48px;
+  padding-bottom: var(--page-footer-space, 140px);
   padding-left: var(--home-inset);
   padding-right: var(--home-inset);
   box-sizing: border-box;
@@ -681,7 +681,7 @@
 
   .home-scroller {
     padding-top: 0;
-    padding-bottom: 40px;
+    padding-bottom: var(--page-footer-space, 140px);
     padding-left: var(--home-inset);
     padding-right: var(--home-inset);
   }

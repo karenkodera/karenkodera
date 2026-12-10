@@ -71,7 +71,7 @@
 
 .play-stage {
   position: absolute;
-  inset: 0;
+  inset: 0 0 var(--page-footer-space, 140px) 0;
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -3049,7 +3049,7 @@
   width: 100%;
   max-width: 800px;
   margin: 0 auto;
-  padding: 28px 40px 96px 24px;
+  padding: 28px 40px 32px 24px;
   border-top: none;
   box-sizing: border-box;
 }
@@ -3216,7 +3216,7 @@
   }
 
   .thesis-case-nav {
-    padding: 24px 16px 88px;
+    padding: 24px 16px 24px;
   }
 
   .thesis-hero-meta-row {
