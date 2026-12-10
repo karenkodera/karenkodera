@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { CONTACT_LINKS, RESUME_URL } from './Hero';
+import { RESUME_URL } from './Hero';
 import SiteClock from './SiteClock';
 import ScrollRuler from './ScrollRuler';
 import { navigateSection, pageDirRef, sectionDirection } from '../hooks/useSectionPager';
@@ -78,26 +78,6 @@ const SiteChrome = ({ setCursorVariant }) => {
           </span>
         </a>
       </nav>
-
-      <div className="site-chrome-contacts" aria-label="Contact links">
-        {CONTACT_LINKS.map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            {...(link.external
-              ? { target: '_blank', rel: 'noopener noreferrer' }
-              : {})}
-            className="site-chrome-contact"
-            onMouseEnter={() => setCursorVariant?.('hover')}
-            onMouseLeave={() => setCursorVariant?.('default')}
-          >
-            {link.label}
-            <span className="site-chrome-contact-arrow" aria-hidden>
-              ↗
-            </span>
-          </a>
-        ))}
-      </div>
 
       <SiteClock />
       <ScrollRuler setCursorVariant={setCursorVariant} />

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import IntroSplash from '../components/IntroSplash';
 import ProjectCard from '../components/ProjectCard';
 import StickerNote from '../components/StickerNote';
+import { CONTACT_LINKS } from '../components/Hero';
 import { WORK_PROJECTS } from '../data/workProjects';
 import './About.css';
 import './Home.css';
@@ -149,7 +150,7 @@ const About = ({ setCursorVariant }) => {
                     </div>
 
                     <div className="about-stickers-box">
-                      <p className="about-stickers-label">Stickers</p>
+                      <p className="about-stickers-label">peel and stick</p>
                       <StickerNote setCursorVariant={setCursorVariant} />
                     </div>
                   </div>
@@ -189,6 +190,26 @@ const About = ({ setCursorVariant }) => {
                       </div>
                     </div>
                   </section>
+
+                  <div className="about-details-links">
+                    {CONTACT_LINKS.map((link) => (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        className="about-details-link"
+                        {...(link.external
+                          ? { target: '_blank', rel: 'noopener noreferrer' }
+                          : {})}
+                        onMouseEnter={() => setCursorVariant?.('hover')}
+                        onMouseLeave={() => setCursorVariant?.('default')}
+                      >
+                        {link.label}
+                        <span className="about-details-link-arrow" aria-hidden>
+                          ↗
+                        </span>
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
