@@ -11,16 +11,28 @@
 }
 
 .play-projects {
-  padding: 20px 40px 48px;
-  max-width: 1400px;
+  padding: var(--page-top, 124px) 40px 64px;
+  max-width: 1100px;
   margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .play-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
   align-items: stretch;
+  width: 100%;
+}
+
+button.project-card-link {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  width: 100%;
 }
 
 .play-card {
@@ -361,7 +373,7 @@
 
 @media (max-width: 768px) {
   .play-projects {
-    padding: 16px 16px 40px;
+    padding: var(--page-top, 108px) 16px 40px;
   }
 
   .play-grid {

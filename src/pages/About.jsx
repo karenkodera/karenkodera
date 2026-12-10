@@ -150,7 +150,7 @@ const About = ({ setCursorVariant }) => {
                     </div>
 
                     <div className="about-stickers-box">
-                      <p className="about-stickers-label">peel and stick</p>
+                      <p className="about-stickers-label">Peel and Stick</p>
                       <StickerNote setCursorVariant={setCursorVariant} />
                     </div>
                   </div>
