@@ -77,16 +77,14 @@ const OneAd = ({ setCursorVariant }) => {
           >
             <h1 className="thesis-section-label thesis-hero-title">Kroger</h1>
             <p className="thesis-tagline">
-              One Ad brings the print weekly circular and the shoppable ad into a single savings experience.
+              Combining Print and Digital Ads into One Weekly Ad
             </p>
             <div className="thesis-hero-image-wrap">
-              <figure className="thesis-figure thesis-figure-gray-box one-ad-hero-figure">
-                <img
-                  src="/one-ad/web.jpg"
-                  alt="Kroger Weekly Ad on web, with the circular on the left and shoppable offers on the right"
-                  className="thesis-image"
-                />
-              </figure>
+              <img
+                src="/one-ad/cover.jpg"
+                alt="One Ad weekly circular on an iPhone"
+                className="thesis-hero-image"
+              />
             </div>
             <div className="thesis-hero-meta-row">
               <div className="thesis-background-col">
@@ -99,11 +97,11 @@ const OneAd = ({ setCursorVariant }) => {
                 <dl className="thesis-meta">
                   <div>
                     <dt>Team</dt>
-                    <dd>Jessica Wheeler, Tiff Dupler, Karen Kodera</dd>
+                    <dd>Weekly Ad team</dd>
                   </div>
                   <div>
                     <dt>Timing</dt>
-                    <dd>Q3 2026</dd>
+                    <dd>Shipped 2026</dd>
                   </div>
                 </dl>
               </div>

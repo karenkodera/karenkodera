@@ -28,11 +28,11 @@ export const WORK_PROJECTS = [
   },
   {
     id: 'work-kroger-ad',
-    title: 'One Ad',
+    title: 'Combining Print and Digital Ads into One Weekly Ad',
     subtitle: 'Kroger Product Design',
     image: '/one-ad/cover.jpg',
     link: '/one-ad',
-    tags: ['Q3 2026'],
+    tags: ['Shipped', '2026'],
     year: '2026',
     comingSoon: true,
   },

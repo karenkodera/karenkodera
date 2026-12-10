@@ -3489,9 +3489,10 @@
   width: min(240px, 100%);
 }
 
-.thesis-article-one-ad .one-ad-hero-figure {
-  padding-bottom: 20px;
-  margin-top: 0;
+.thesis-article-one-ad .thesis-hero-image {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
 }
 
 .thesis-article-one-ad .one-ad-web {

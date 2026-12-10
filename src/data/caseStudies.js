@@ -16,7 +16,7 @@ export const CASE_STUDIES_BY_PATH = {
     subtitle: "Dick's Sporting Goods Product Design Internship",
   },
   '/one-ad': {
-    title: 'One Ad',
+    title: 'Combining Print and Digital Ads into One Weekly Ad',
     subtitle: 'Kroger Product Design',
   },
 };
